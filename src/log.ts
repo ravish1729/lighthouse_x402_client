@@ -34,14 +34,15 @@ export function createDebugFetch(): typeof fetch {
   return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     requestCount++;
     const id = requestCount;
-    const req = new Request(input, init);
-    const url = req.url;
-    const method = req.method;
+
+    const url = input instanceof Request ? input.url : input.toString();
+    const method = init?.method || (input instanceof Request ? input.method : "GET");
 
     logDebug(`→ Request #${id}: ${method} ${url}`);
 
+    const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
     const reqHeaders: Record<string, string> = {};
-    req.headers.forEach((v, k) => {
+    headers.forEach((v, k) => {
       if (k.toLowerCase() === "payment-signature" || k.toLowerCase() === "x-payment") {
         reqHeaders[k] = v.substring(0, 60) + "…";
       } else {
