@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "upload": "tsx src/upload.ts",
+    "renew": "tsx src/renew.ts",
     "price": "tsx src/check-price.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "test:browser:cors": "python3 -m http.server 8765 --bind 127.0.0.1 --directory browser"
   },
   "dependencies": {
     "@x402/evm": "^2.3.1",

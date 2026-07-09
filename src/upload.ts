@@ -127,16 +127,21 @@ async function upload(filePath: string): Promise<void> {
     networkId === "8453" ? "https://basescan.org" : "https://sepolia.basescan.org" ;
 
   log("Upload successful!", {
+    id: result.id,
     cid: result.cid,
     fileName: result.fileName,
     mimeType: result.mimeType,
     fileSizeBytes: result.fileSizeBytes,
+    storagePeriodDays: result.storagePeriodDays,
+    expiresAt: result.expiresAt,
     publicKey: result.publicKey,
     ipfsUrl: result.ipfsUrl,
     ...(payer && { payer }),
     ...(txHash && { txHash }),
     ...(txHash && { txUrl: `${explorerBase}/tx/${txHash}` }),
   });
+
+  log("Save your file ID for renewals:", { id: result.id });
 }
 
 // ── CLI ──────────────────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 import "dotenv/config";
 
-const SERVER_URL = process.env.SERVER_URL || "http://localhost:12000";
+const SERVER_URL = process.env.SERVER_URL || "http://localhost:4021";
 
 async function checkPrice(fileSizeBytes: number): Promise<void> {
   const response = await fetch(
@@ -14,13 +14,15 @@ async function checkPrice(fileSizeBytes: number): Promise<void> {
   }
 
   const data = await response.json();
-
   console.log(`\nPrice quote from ${SERVER_URL}\n`);
-  console.log(`  File size:   ${data.fileSizeBytes} bytes (${data.fileSizeMB} MB)`);
-  console.log(`  Rate:        ${data.pricePerMB} / MB`);
-  console.log(`  Total price: ${data.totalPrice} USDC`);
-  console.log(`  Network:     ${data.network}`);
-  console.log(`  Pay to:      ${data.payTo}\n`);
+  console.log(`  File size:       ${data.fileSizeBytes} bytes (${data.fileSizeMB} MiB)`);
+  console.log(`  Encoded size:    ${data.encodedSizeMiB} MiB (${data.encodedSizeBytes} bytes)`);
+  console.log(`  Billable:        ${data.billableMiB} MiB`);
+  console.log(`  Rate:            ${data.pricePerMB} / MiB / ${data.storagePeriodDays} days`);
+  console.log(`  Facilitator fee: ${data.facilitatorFee}`);
+  console.log(`  Total price:     ${data.totalPrice} USDC`);
+  console.log(`  Network:         ${data.network}`);
+  console.log(`  Pay to:          ${data.payTo}\n`);
 }
 
 // ── CLI ──────────────────────────────────────────────────────────────────────
